@@ -201,7 +201,7 @@ input[type=range]::-moz-range-thumb{background:var(--fill);border:2px solid #fff
 </svg>
 <div><div class="titleline"><h1>Standing start</h1><i class="sig">Rudra</i></div></div>
 </div>
-<div class="actions"><a id="readme" href="https://github.com/ShubhobrataRudra/standing-start-wheel/blob/main/README.md" target="_blank" rel="noopener noreferrer" aria-label="Readme" title="README"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></a><button class="primary" id="export" aria-expanded="false" aria-controls="popup"><svg width="15" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Export ▾</button>
+<div class="actions"><a id="readme" href="https://github.com/ShubhobrataRudra/standing-start-wheel/blob/main/README.md" target="_blank" rel="noopener noreferrer" aria-label="Readme"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></a><button class="primary" id="export" aria-expanded="false" aria-controls="popup"><svg width="15" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Export ▾</button>
 <div id="popup" role="group" aria-label="Export options" hidden><button data-save="summary">Results · JSON</button><button data-save="sweep">Time sweep · CSV</button><button data-save="sensors">Sensor sweep · CSV</button><button data-save="path">Sample path · CSV</button><button data-save="charts">Charts · SVG</button><i class="sig" aria-hidden="true">Rudra</i></div></div>
 </header></div>
 <main>
@@ -209,7 +209,7 @@ input[type=range]::-moz-range-thumb{background:var(--fill);border:2px solid #fff
 <div class="config"><div><div class="row"><div class="row"><h2>Experiment</h2><i class="sig" aria-hidden="true">Rudra</i></div><button class="clean" id="reset">Reset</button></div>
 <select id="preset" aria-label="Experiment preset"><option value="free">Independent</option><option value="shared">Shared driver</option><option value="bias">Correlated</option><option value="null">Zero leading term</option><option value="custom" disabled>Custom</option></select><i class="sig" aria-hidden="true">Rudra</i></div>
 <div class="section"><h3>Sensor</h3><div class="formula">g = y − λxθ / 2</div>
-<div class="tabs"><button id="Y">y · Lateral</button><button id="Z">Z · Adjusted</button></div><div id="sensor"></div><button id="opt" class="clean" title="Minimum variance"></button></div></div>
+<div class="tabs"><button id="Y">y · Lateral</button><button id="Z">Z · Adjusted</button></div><div id="sensor"></div><button id="opt" class="clean"></button></div></div>
 <div class="section"><h3>Motion</h3><div id="motion"></div></div>
 <div class="section"><h3>Observation</h3><div class="tabs"><button id="scaled">R = ρT⁶</button><button id="fixed">Fixed R</button></div><div id="measure"></div>
 <small id="Rval"></small></div></aside>
@@ -217,11 +217,11 @@ input[type=range]::-moz-range-thumb{background:var(--fill);border:2px solid #fff
 <div class="scene"><canvas id="canvas" aria-label="Animated sample of the rolling wheel starting from rest, projected onto the ground plane"></canvas>
 <div class="overlay"><div><div class="titleline"><h3>Path</h3><i class="sig" aria-hidden="true">Rudra</i></div><div class="live" id="live"></div></div><div><button id="newpath">New path ↻</button><div class="seed" id="seed"></div></div></div>
 <div class="legend"><span><i class="dot" style="background:var(--mint)"></i>Selected</span><span><i class="dot" style="background:var(--sea)"></i>Others</span></div>
-<div class="playbar"><button id="play" title="Play / pause"></button><input id="scrub" type="range" min="0" max="420" step="1" value="420" aria-label="Path time"><span id="time"></span></div></div>
+<div class="playbar"><button id="play"></button><input id="scrub" type="range" min="0" max="420" step="1" value="0" aria-label="Path time"><span id="time"></span></div></div>
 <div class="panel statgrid" id="stats"></div>
 <div class="charts">
 <div class="panel chart"><div class="row"><h2>Var(g) / T⁶ vs λ</h2><i class="sig" aria-hidden="true">Rudra</i></div>
-<div class="legend"><span><i class="line"></i>Full</span><span><i class="line dash"></i>Leading</span></div><svg class="graph" id="curve" viewBox="0 0 390 162" role="img" aria-label="Full normalized variance and leading variance versus lambda"></svg>
+<div class="legend"><span><i class="line"></i>Full</span><span><i class="line dash"></i>Leading</span></div><svg class="graph" id="curve" viewBox="0 0 390 162" role="img" aria-label="Full normalised variance and leading variance versus lambda"></svg>
 <div class="foot"><div class="row"><span>Bracket</span><span>Endpoint</span></div><div class="split"><span id="part1" style="background:var(--blue)"></span><span id="part2" style="background:var(--leaf)"></span></div><div class="row tiny"><span id="v1"></span><span id="v2"></span></div></div></div>
 <div class="panel chart"><div class="row"><h2>One-step MSE / T⁶</h2><i class="sig" aria-hidden="true">Rudra</i></div>
 <svg class="graph" id="risks" viewBox="0 0 390 162" role="img" aria-label="Error comparison of four affine estimators"></svg>
@@ -231,7 +231,7 @@ input[type=range]::-moz-range-thumb{background:var(--fill);border:2px solid #fff
 <div id="status" role="status"></div>
 <script>
 'use strict';
-// Trigonometric wheel moments from a split Gaussian integral and a shared-driver closed form.
+// Wheel moments combine a split Gaussian integral with the closed form for the shared driver.
 const {sin,cos,sqrt,exp,expm1,PI,hypot,abs,min,max}=Math;
 function gauss(n) {
   let arr=[];
@@ -311,9 +311,9 @@ function change(redo=true){$('preset').value='custom';refresh(redo)}
 function setMode(s){S.scaled=s;change(false)}
 $('scaled').onclick=()=>setMode(true);$('fixed').onclick=()=>setMode(false);
 $('Y').onclick=()=>{S.L=0;change()};$('Z').onclick=()=>{S.L=1;change()};
-function preset(k){
+function preset(k,frame=420){
  Object.assign(S,base,({free:{},shared:{c:1,T:.5},bias:{c:.7,T:.5},null:{T:.5,c:1,L:1}})[k]);
- $('preset').value=k;seed=67;step=420;pause();refresh();
+ $('preset').value=k;seed=67;step=frame;pause();refresh();
 }
 $('preset').onchange=()=>preset($('preset').value);
 $('reset').onclick=()=>preset('free');
@@ -403,12 +403,24 @@ function stage(){
    const A=[W-66,H-74],B=[A[0]+(x*sx-y*sy)*29,A[1]-(x*sy+y*sx)*29*se*1.6];
    stroke(A,B,'#a7c7e5');h.fillText(k,B[0]+4,B[1]+2)
  }
+ // The two extremes of the mix set one scale for all sensor readings.
+ const ends=paths.map(path=>path[path.length-1]);
+ const span=max(...ends.map(p=>max(abs(p.y),abs(p.y-.75*p.x*p.theta))));
+ const mid=H/2-7,left=min(42,W*.09),reach=mid-66,scale=span?reach/span:0;
+ stroke([left,mid-reach],[left,mid+reach],'#a7c7e5');
+ stroke([left-10,mid],[left+10,mid],'#a7c7e5');
+ h.lineCap='round';
+ for(let i=ends.length-1;i>=0;i--){
+   const y=mid-ends[i].signal*scale,w=i?5:8;
+   stroke([left-w,y],[left+w,y],i?'#83d7f1ab':'#a7e07a',i?2:3);
+ }
  background=wall;projection={ratio,r,f,t0,pt,W,H,sx,sy,se,ce};
 }
 function draw(){
  if(!paths.length)return;
  if(!projection||projection.W!==cv.clientWidth||projection.H!==cv.clientHeight)stage();
  const {W,H,r,pt,sx,sy,se,ce,f,t0}=projection,p=paths[0][step];
+ ctx.save();ctx.resetTransform();ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();
  ctx.drawImage(background,0,0,W,H);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  const line=(a,b,c,w)=>{ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()};
@@ -439,8 +451,8 @@ function draw(){
  $('scrub').value=step;paint($('scrub'));$('time').textContent=p.t.toFixed(2)+' / '+S.T.toFixed(2)+' s';
  $('live').textContent='θ '+p.theta.toFixed(2)+' rad  ·  g '+num(p.signal,3)+' m'
 }
-let id=0;
-function pause(){cancelAnimationFrame(id);playing=false;$('play').textContent=step===420?'↻':'▶';$('play').setAttribute('aria-label',step===420?'Replay path':'Play path')}
+let id=0,intro;
+function pause(){clearTimeout(intro);cancelAnimationFrame(id);playing=false;$('play').textContent=step===420?'↻':'▶';$('play').setAttribute('aria-label',step===420?'Replay path':'Play path')}
 function tick(t){if(!playing)return;step=max(0,min(420,Math.floor((t-then)*420/6200)));draw();if(step>=420)pause();else id=requestAnimationFrame(tick)}
 function start(){pause();if(step===420)step=0;playing=true;then=performance.now()-6200*step/420;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause path');id=requestAnimationFrame(tick)}
 $('play').onclick=()=>playing?pause():start();$('scrub').oninput=()=>{step=+$('scrub').value;pause();draw()};
@@ -470,5 +482,11 @@ function save(kind){
  $('status').textContent='Saved · '+ext.toUpperCase();$('status').insertAdjacentHTML('beforeend','<i class="sig" aria-hidden="true">Rudra</i>');clearTimeout(timer);timer=setTimeout(()=>$('status').textContent='',2600);menu(false);$('export').focus()
 }
 for(const b of $('popup').querySelectorAll('button[data-save]'))b.onclick=()=>save(b.dataset.save);
-preset('free');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+preset('free',reduced.matches?420:0);
+if(!reduced.matches){
+ intro=setTimeout(start,800);
+ for(const event of ['pointerdown','keydown','input'])
+   document.addEventListener(event,()=>clearTimeout(intro),{once:true});
+}
 </script></body></html>
