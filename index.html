@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#162b52">
+<title>Standing start · Rolling wheel · Rudra</title>
+<style>
+:root {
+  color-scheme:light;
+  /* Palette sampled from the L-CSS cover. Darker green for lines on paper. */
+  --navy:#162b52; --leaf:#72b845; --blue:#00629b; --fern:#428322;
+  --bg:#f2f5f9; --card:#fff; --sub:#50647c; --line:#d8e2ed;
+  --sky:#eaf4fb; --mint:#a7e07a; --sea:#65c2e1;
+  --mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --space:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.42 'Open Sans','Segoe UI',Arial,sans-serif;color:var(--navy);background:var(--bg);font-variant-numeric:tabular-nums}
+.mast{background:white;border-bottom:1px solid var(--line)}
+.mast::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--leaf) 0 18%,var(--blue) 18% 54%,var(--navy) 54%)}
+main,header{max-width:1410px;margin:auto;padding:18px clamp(16px,3.5vw,48px) 19px}
+header,.row,.actions,.brand,.tabs,footer,.playbar,.legend,.sig,.statgrid,.overlay,.titleline{display:flex;align-items:center;gap:10px}
+.row,header,.overlay,footer{justify-content:space-between}
+header{padding-block:15px}
+h1,h2,h3,p{margin:0}
+h1{font-weight:700;font-size:clamp(27px,2.4vw,35px);line-height:1.08;letter-spacing:-1.05px}
+h2{font-size:16px;letter-spacing:-.3px}
+h3{color:var(--blue);font-size:10.5px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}
+.brand{gap:14px}
+.brand p{margin-top:3px;color:var(--sub);font-size:13px}
+.logo{color:var(--navy);flex:none}
+.titleline{align-items:baseline;gap:12px}
+.sig{font:italic 10px/1.15 Georgia,'Times New Roman',serif;letter-spacing:.36px;white-space:nowrap;color:#536b87;gap:5px;pointer-events:none;user-select:none;flex:none}
+.sig::before{content:"";width:12px;border-top:1.5px solid var(--leaf)}
+.titleline .sig{font-size:11px}
+.scene .sig,#status .sig{color:#c3d9ee}
+.actions{position:relative}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;background:var(--card);border:1px solid #c9d8e7;padding:9px 15px;border-radius:6px;line-height:1.3;font-size:13px;font-weight:600;transition:background-color .14s,border-color .14s}
+button:hover,select:hover{border-color:var(--blue);color:var(--blue);background-color:var(--sky)}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0094ca;outline-offset:3px}
+.scene :focus-visible{outline-color:var(--mint)}
+button.primary{display:inline-flex;align-items:center;gap:8px;background:var(--blue);border-color:var(--blue);color:white}
+button.primary:hover,button.primary[aria-expanded=true]{background:var(--navy);border-color:var(--navy)}
+button.clean{border:none;background:none;padding:3px 0;color:var(--blue);font-size:12px}
+button.clean:hover{text-decoration:underline}
+#popup{position:absolute;z-index:3;top:calc(100% + 7px);right:0;background:white;border:1px solid var(--line);box-shadow:0 12px 36px #10285026;border-radius:9px;padding:6px;width:216px}
+#popup button{display:block;width:100%;border:none;text-align:left;font-weight:500}
+#popup button:hover{background:var(--sky)}
+#popup .sig{justify-content:flex-end;padding:7px 12px 4px;border-top:1px solid var(--line);margin-top:5px}
+.grid{display:grid;grid-template-columns:clamp(254px,21.3vw,288px) minmax(0,1fr);gap:var(--space)}
+.panel,.scene{border-radius:10px;background:white;border:1px solid var(--line);overflow:hidden;min-width:0;box-shadow:0 2px 4px #162b5204}
+.side{padding:17px 20px;display:flex;flex-direction:column;justify-content:space-between;border-top:3px solid var(--leaf)}
+.section{padding-top:13px;margin-top:12px;border-top:1px solid var(--line)}
+.section h3{margin-bottom:8px}
+.side select{width:100%;padding:8px 9px;margin-top:9px;font-weight:500;background:#f7f9fc}
+.ctrl{margin-top:10px}
+.ctrl label{font-size:13px;font-weight:500}
+.ctrl output{color:var(--blue);font:600 13px var(--mono)}
+input[type=range]{display:block;margin:3px 0 0;width:100%;height:16px;cursor:pointer;appearance:none;background:transparent;--fill:var(--blue);--empty:#dde6ef}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(to right,var(--fill) var(--progress),var(--empty) var(--progress))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:100%;background:var(--fill);margin-top:-4.5px;box-shadow:0 0 0 2px white,0 1px 5px #162b5244}
+input[type=range]::-moz-range-track{height:4px;background:var(--empty);border-radius:20px}
+input[type=range]::-moz-range-progress{background:var(--fill);height:4px}
+input[type=range]::-moz-range-thumb{background:var(--fill);border:2px solid #fff;border-radius:100%;width:13px;height:13px}
+.formula{font:italic 20px Georgia,serif;text-align:center;margin:5px 0 9px}
+.tabs{gap:3px;background:#ebf1f7;border-radius:6px;padding:3px}
+.tabs button{flex:1;padding:6px 2px;border:1px solid transparent;background:none;color:#405676;font-size:12px;border-radius:4px}
+.tabs .on{background:var(--blue);color:#fff}
+.tabs button:hover:not(.on){background:#fff}
+#opt{margin-top:4px}
+.side small,.note,footer{font-size:12px;color:var(--sub)}
+.side small{display:block;margin-top:7px}
+.stage{min-width:0;display:grid;grid-template-rows:minmax(clamp(269px,22vw,320px),1fr) auto auto;gap:var(--space)}
+.scene{position:relative;background:radial-gradient(ellipse at 65% 58%,#1b507d 0%,var(--navy) 62%,#0d2142 100%);color:#f6fbff;border:0}
+#canvas{position:absolute;inset:0;width:100%;height:100%}
+.overlay{position:absolute;top:17px;left:21px;right:21px;align-items:flex-start;pointer-events:none}
+.overlay button{pointer-events:auto;border-color:#add5ef77;color:#fff;background:#162b52bc;font-size:12px;padding:7px 11px}
+.overlay button:hover{background:#245482}
+.overlay h3{color:var(--mint)}
+.overlay .live{font:13px var(--mono);margin-top:6px}
+.overlay .seed{font:11px var(--mono);color:#c3d9ee;margin-top:5px;text-align:right}
+.playbar{position:absolute;left:19px;bottom:13px;right:21px;gap:13px}
+.playbar button{border:0;border-radius:100%;width:32px;height:32px;padding:0;flex:none;background:var(--mint);color:#0d2242;display:grid;place-items:center}
+.playbar button:hover{background:white}
+.playbar input[type=range]{--fill:var(--mint);--empty:#50698c;margin:0}
+.playbar input[type=range]::-webkit-slider-thumb{box-shadow:none}
+.playbar span{font:12px var(--mono);white-space:nowrap}
+.scene .legend{position:absolute;bottom:55px;left:21px;color:#d4e4f3;font-size:11px;gap:16px}
+.dot{display:inline-block;height:8px;width:8px;background:var(--blue);border-radius:50%;margin-right:5px}
+.statgrid{align-items:stretch;gap:0;padding:13px 0;position:relative}
+.stat{width:25%;padding:0 17px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat span{font-size:12px;color:var(--sub);white-space:nowrap}
+.stat b{display:block;font:500 clamp(18px,1.68vw,25px)/1.45 var(--mono);letter-spacing:-.8px}
+.stat:nth-child(2) b{color:var(--blue);font-weight:600}
+.stat small{display:block;font:11.5px var(--mono);color:var(--sub)}
+.stat .sig{position:absolute;right:15px;top:16px}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space)}
+.chart{padding:14px 19px}
+.chart .note{margin:2px 0 6px;min-height:17px}
+.chart .legend{font-size:11.5px;color:var(--sub);gap:13px}
+.graph{display:block;width:100%;height:auto;min-height:123px;margin:3px auto 0}
+.legend i{vertical-align:middle}
+.line{display:inline-block;width:17px;border-top:2px solid var(--blue);margin-right:5px}
+.dash{border-top:2px dashed var(--fern)}
+.split{height:6px;border-radius:3px;overflow:hidden;display:flex;background:#e1e9f2;margin:6px 0 5px}
+.split span{display:block;height:100%}
+.tiny{font:11.5px var(--mono);color:var(--sub)}
+.chart .foot{border-top:1px solid var(--line);margin-top:8px;padding-top:9px;font-size:12px;color:var(--sub)}
+.foot strong{font:600 13px var(--mono);color:var(--navy)}
+footer{padding:13px 1px 0;flex-wrap:wrap;gap:6px;font-size:11.5px}
+dialog{max-width:min(485px,92vw);padding:22px 24px;border:0;border-top:4px solid var(--leaf);border-radius:10px;color:var(--navy);box-shadow:0 16px 60px #0c1b3670}
+dialog::backdrop{background:#0a1c3b99}
+dialog p{margin:14px 0;font-size:14px}
+dialog h2{font-size:20px}
+dialog small{color:var(--sub)}
+dialog .sig{justify-content:flex-end;margin-top:12px}
+#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:95vw;width:max-content;display:flex;align-items:center;gap:12px;background:var(--navy);color:white;padding:10px 14px;border-radius:6px;font-size:13px;box-shadow:0 3px 14px #162b5230}
+#status:empty{display:none}
+@media(min-width:1150px) and (min-height:870px){
+ .side{padding:19px 21px}.ctrl{margin-top:13px}.section{margin-top:15px;padding-top:15px}.chart{padding:16px 21px}
+}
+@media(max-width:1090px){
+ :root{--space:12px}
+ .grid{grid-template-columns:236px minmax(0,1fr)}
+ .side,.chart{padding:14px}.stat{padding:0 10px}.stat b{font-size:18px}.stat span{font-size:11px}
+ .stat .sig{right:10px;top:15px}.stat .sig::before{display:none}
+ .chart .legend{font-size:11px;gap:9px}.chart .note{font-size:11.5px}.chart .foot{font-size:11.5px}
+}
+@media(min-width:881px) and (max-height:825px){
+ :root{--space:12px}
+ header{padding-block:10px}main{padding-block:13px}
+ .stage{grid-template-rows:minmax(231px,1fr) auto auto}
+ .statgrid{padding-block:10px}.stat .sig{top:12px}
+ .section{margin-top:10px;padding-top:10px}.section h3{margin-bottom:5px}.ctrl{margin-top:7px}
+ .side,.chart{padding-block:12px}.side small{margin-top:5px}
+ .graph{max-height:clamp(140px,20vh,165px)}.chart .foot{margin-top:6px;padding-top:7px}
+ .brand h1{font-size:27px}.logo{width:45px;height:45px}
+}
+@media(max-width:880px){
+ .grid{display:flex;flex-direction:column;align-items:stretch}
+ .side{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:start;gap:20px}
+ .stage{grid-template-rows:clamp(260px,34vw,300px) auto auto}
+ .section{border:0;padding:0;margin:0}.ctrl{margin-top:8px}.config{display:flex;flex-direction:column;gap:10px}
+ .logo{width:44px}.stat span{font-size:11px}.stat b{font-size:19px}
+}
+@media(max-width:650px){
+ header{padding:13px 12px}main{padding:12px}.side{grid-template-columns:1fr 1fr;gap:14px}
+ .config{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+ .formula{font-size:17px;margin:3px 0 6px}.section h3{margin:0 0 7px}.config h3{display:none}
+ .side small{font-size:11px}.side .ctrl label,.ctrl output{font-size:12px}
+ .brand p{font-size:11px}.logo{display:none}.actions{gap:4px}
+ .actions button{padding:8px 10px;font-size:12px}.actions button svg{display:none}
+ .side select{font-size:12px}.charts{grid-template-columns:1fr}
+ .statgrid{display:grid;grid-template-columns:1fr 1fr;row-gap:12px}
+ .stat{width:auto;padding:0 13px}.stat:nth-child(even){border:0}.stat span{font-size:11.5px}
+ .overlay{left:14px;top:14px;right:14px}.overlay .live{font-size:11px}
+ .stage{grid-template-rows:259px auto auto}.scene .legend{left:15px;bottom:53px;font-size:10.5px;gap:10px}
+ .chart .note,.chart .legend,.chart .foot{font-size:12px}
+ .playbar{left:13px;right:13px;gap:10px}.playbar span{font-size:11px}
+ .side{padding:12px}.graph{min-height:100px}h1{font-size:24px}
+ .titleline{gap:8px}.titleline .sig{font-size:10px}.sig::before{width:8px}
+ .stat .sig{right:13px;top:16px}
+ .brand p{max-width:180px}.chart{padding:16px}
+ .side .row>.sig{display:none}.side .config>div:first-child>.sig{display:flex;margin-top:10px}
+}
+@media(min-width:651px){.side .config>div:first-child>.sig{display:none}}
+@media(max-width:385px){
+ .actions button{padding:8px 7px}.titleline .sig::before{display:none}h1{font-size:21px}
+ .titleline{gap:5px}.side{padding:10px}.side,.config{gap:10px}.side h2{font-size:15px}
+ .tabs button{font-size:10.5px}.stat{padding:0 10px}.stat b{font-size:17px}.stat small{font-size:10.5px}
+ .stat .sig{right:10px}.overlay .live{font-size:10px}.overlay button{padding:6px 8px;font-size:11px}
+ .chart{padding:13px}.chart .note{font-size:11px}.side select{padding-inline:6px;font-size:11px}
+}
+@media(min-width:651px) and (max-width:740px),(min-width:881px) and (max-width:970px),(min-width:1091px) and (max-width:1160px){
+ .stat .sig{right:calc(75% + 10px)}
+ .stat .sig::before{display:none}
+}
+@media(max-width:355px){
+ .config{grid-template-columns:1fr 1.16fr;gap:9px}
+ .config>div{min-width:0}.config .row{gap:4px}
+ .side h2{font-size:14px}.config button.clean{font-size:11px}
+ .config .tabs button{padding-inline:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.panel,.scene{break-inside:avoid}.mast,body,.scene,button{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<div class="mast">
+<header>
+<div class="brand">
+<svg class="logo" width="53" height="53" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke-linecap="round">
+ <circle cx="31" cy="23.5" r="18.5" stroke="currentColor" stroke-width="3.5"/>
+ <circle cx="31" cy="23.5" r="13.7" stroke="#00629b" stroke-width="1.6"/>
+ <path d="M31 10V37M17.5 23.5H44.5M21.5 33L40.5 14M21.5 14L40.5 33" stroke="#00629b" stroke-width="1.2"/>
+ <path d="M31 23.5L41 13.5" stroke="#72b845" stroke-width="3.3"/>
+ <circle cx="31" cy="23.5" r="3.7" fill="#162b52" stroke="white" stroke-width="1.5"/>
+ <path d="M3 34Q13 48 48 44.8" stroke="#72b845" stroke-width="3"/>
+ <path d="M3 41Q12 50 34 50" stroke="#00629b" stroke-width="1.6"/>
+</svg>
+<div><div class="titleline"><h1>Standing start</h1><i class="sig">Rudra</i></div><p>Rolling wheel · Sensor variance</p></div>
+</div>
+<div class="actions"><button id="help">Guide</button><button class="primary" id="export" aria-expanded="false" aria-controls="popup"><svg width="15" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Export ▾</button>
+<div id="popup" role="group" aria-label="Export options" hidden><button data-save="summary">Current results · JSON</button><button data-save="sweep">Time sweep · CSV</button><button data-save="sensors">Sensor sweep · CSV</button><button data-save="path">Sample path · CSV</button><button data-save="charts">Both charts · SVG</button><i class="sig" aria-hidden="true">Rudra</i></div></div>
+</header></div>
+<main>
+<div class="grid"><aside class="panel side">
+<div class="config"><div><div class="row"><div class="row"><h2>Experiment</h2><i class="sig" aria-hidden="true">Rudra</i></div><button class="clean" id="reset">Reset</button></div>
+<select id="preset" aria-label="Experiment preset"><option value="free">Independent</option><option value="shared">Shared driver</option><option value="bias">Correlated</option><option value="null">Zero leading term</option><option value="custom" disabled>Custom</option></select><i class="sig" aria-hidden="true">Rudra</i></div>
+<div class="section"><h3>Sensor</h3><div class="formula">g = y − λxθ / 2</div>
+<div class="tabs"><button id="Y">y · Lateral</button><button id="Z">Z · Adjusted</button></div><div id="sensor"></div><button id="opt" class="clean" title="Select the exact minimum-variance sensor in this family"></button></div></div>
+<div class="section"><h3>Motion</h3><div id="motion"></div></div>
+<div class="section"><h3>Observation</h3><div class="tabs"><button id="scaled">R = ρT⁶</button><button id="fixed">Fixed R</button></div><div id="measure"></div>
+<small id="Rval"></small><small>One observation of <i>g</i> with independent, zero-mean noise.</small></div></aside>
+<section class="stage">
+<div class="scene"><canvas id="canvas" aria-label="Animated sample of the rolling wheel starting from rest, projected onto the ground plane"></canvas>
+<div class="overlay"><div><div class="titleline"><h3>Sample path</h3><i class="sig" aria-hidden="true">Rudra</i></div><div class="live" id="live"></div></div><div><button id="newpath">New path ↻</button><div class="seed" id="seed"></div></div></div>
+<div class="legend"><span><i class="dot" style="background:var(--mint)"></i>Selected path</span><span><i class="dot" style="background:var(--sea)"></i>Other draws</span></div>
+<div class="playbar"><button id="play" title="Play or pause the path"></button><input id="scrub" type="range" min="0" max="420" step="1" value="420" aria-label="Path time"><span id="time"></span></div></div>
+<div class="panel statgrid" id="stats"></div>
+<div class="charts">
+<div class="panel chart"><div class="row"><h2>Variance by sensor</h2><i class="sig" aria-hidden="true">Rudra</i></div><p class="note">Var(g) / T⁶ &nbsp;·&nbsp; same motion, varying λ</p>
+<div class="legend"><span><i class="line"></i>Full wheel</span><span><i class="line dash"></i>Leading term</span></div><svg class="graph" id="curve" viewBox="0 0 390 162" role="img" aria-label="Full normalized variance and leading variance versus lambda"></svg>
+<div class="foot"><div class="row"><span>Bracket</span><span>Endpoint</span></div><div class="split"><span id="part1" style="background:var(--blue)"></span><span id="part2" style="background:var(--leaf)"></span></div><div class="row tiny"><span id="v1"></span><span id="v2"></span></div></div></div>
+<div class="panel chart"><div class="row"><h2>One-step error</h2><i class="sig" aria-hidden="true">Rudra</i></div><p class="note">Mean squared error / T⁶ &nbsp;·&nbsp; selected sensor</p>
+<div class="legend"><span><i class="dot" style="background:var(--fern)"></i>Reference EKF</span><span><i class="dot"></i>Corrected</span></div><svg class="graph" id="risks" viewBox="0 0 390 162" role="img" aria-label="Error comparison of four affine estimators"></svg>
+<div class="foot"><div class="row"><span>Corrected gain</span><strong id="kval"></strong></div><div class="row" style="margin-top:6px"><span>Best affine gain</span><strong id="kopt"></strong></div></div></div>
+</div></section></div>
+<footer><span>Gaussian quadrature · One simulated path · Frozen-diffusion EKF</span><i class="sig" aria-hidden="true">Rudra</i></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Reading the experiment</h2><button id="close">Close</button></div>
+<p><b>Try the two sensors.</b> With independent inputs, switch between lateral displacement <i>y</i> and <i>Z = y − xθ/2</i>. Their leading variances differ by a factor of eleven. Their first derivatives at rest coincide. Select <b>Minimum at T</b> to minimise the full variance in this family. Its λ can differ from 1.</p>
+<p><b>Choose a motion.</b> T is the horizon. The Brownian acceleration intensities are qᵥ and qω, with correlation c. The wheel rolls from a known zero state. Replay or scrub the sample independently of the horizon.</p>
+<p><b>Read the split.</b> The bracket sets the minimum leading variance. The endpoint term changes with λ. At |c| = 1 and λ = 1 both vanish. The full variance then starts at order T¹².</p>
+<p><b>Compare estimators.</b> Each estimates the same selected signal. The EKF returns zero, the centred estimate returns the true mean, and the correction uses leading moments. Best affine uses full moments. Changing the sensor changes the target.</p>
+<small>SI units. The wheel and view automatically scale. The solid curve uses the trigonometric model. Dashed values apply for short times. Exports include unscaled results and inputs.</small>
+<i class="sig" aria-hidden="true">Rudra</i></dialog><div id="status" role="status"></div>
+<script>
+'use strict';
+// Trigonometric wheel moments from a split Gaussian integral and a shared-driver closed form.
+const {sin,cos,sqrt,exp,expm1,PI,hypot,abs,min,max}=Math;
+function gauss(n) {
+  let arr=[];
+  for(let j=1;j<=n;j++){
+    let z=cos(PI*(j-.25)/(n+.5)),dp;
+    for(let i=0;i<12;i++){
+      let p=1,s=0;
+      for(let k=1;k<=n;k++){const r=((2*k-1)*z*p-(k-1)*s)/k;s=p;p=r}
+      dp=n*(z*p-s)/(z*z-1);
+      if(abs(p/dp)<2e-16)break;
+      z-=p/dp;
+    }
+    arr.push([(1+z)/2,1/((1-z*z)*dp*dp)]);
+  }
+  return arr;
+}
+const gl=gauss(24);
+function poly(a,co){return co.reduceRight((x,y)=>a*x+y,0)}
+function basis(T,c,qv,qw){
+  const a=qw*T**3/3, d=exp(-a), my=-expm1(-a/2), vy=.5*expm1(-a)**2;
+  let mz,cz,vz;
+  if(a<.12){
+    mz=a*a*poly(a,[1/8,-1/24,1/128,-1/960,1/9216,-1/107520,1/1474560,-1/23224320,1/412876800,-1/8174960640,1/178362777600,-1/4250979532800,1/109871471001600,-1/3060705263616000]);
+    cz=a**3*poly(a,[1/4,-7/24,3/16,-31/360,1/32,-127/13440,17/6912,-73/129600,31/268800,-2047/95800320,1/276480,-8191/14529715200,5461/67060224000]);
+    vz=a**4*poly(a,[1/6,-5/24,203/1440,-97/1440,113/4480,-473/60480,15077/7257600,-3511/7257600,24053/239500800,-9017/479001600,2309/717516800,-440977/871782912000]);
+  }else{
+    mz=1-(1+a/2)*exp(-a/2);cz=vy-a*(d-d*d)/2;
+    vz=(1+d*d)/2+a*d*d+(a-(a-4*a*a)*d*d)/8-(1+a/2)**2*d;
+  }
+  let i0=0,i1=0,i2=0;
+  for(const [p,wp] of gl){
+    let t=T*p,bt=qw*t*t*(3*T-t)/6;
+    for(const [r,wr] of gl){
+      let u=t*r,b=qw*u*u*(3*T-u)/6,k=qw*u*u*(3*t-u)/6,
+          v=qw*(t**3+u**3)/6,dm=exp(k-v),dp=exp(-k-v),w=2*qv*T*wp*wr*t*u;
+      i0-=w*dm*expm1(-2*k)/2;
+      i1-=w*(bt+b)*dp/2;
+      i2+=w*((a-(bt-b)**2)*dm+(a-(bt+b)**2)*dp)/8;
+    }
+  }
+  return L=>[c*sqrt(qv/qw)*((1-L)*my+L*mz),
+    (1-c*c)*(i0+L*(i1+L*i2))+c*c*qv/qw*((1-L)**2*vy+2*L*(1-L)*cz+L*L*vz)];
+}
+function model({T,c,L,qv,qw,noise,scaled},fn=basis(T,c,qv,qw)){
+  const [mean,variance]=fn(L),floor6=qv*qw*(1-c*c)/360,endpoint6=qv*qw*(1+c*c)*(1-L)**2/36,
+        meanLead=c*sqrt(qv*qw)*(1-L)*T**3/6,varLead=(floor6+endpoint6)*T**6,R=noise*(scaled?T**6:1),
+        gain=varLead/(varLead+R),affineGain=variance/(variance+R);
+  return {T,c,lambda_:L,qv,qw,R,mean,variance,floor6,endpoint6,meanLead,varLead,gain,affineGain,
+    reported:gain*R,ekf:variance+mean*mean,centred:variance,corrected:(1-gain)**2*(variance+(mean-meanLead)**2)+gain*gain*R,best:affineGain*R};
+}
+function pathFor({T,qv,qw,c,L},seed,n=420){
+  function uniform(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296}
+  function normal(){return sqrt(-2*Math.log(uniform()))*cos(2*PI*uniform())}
+  const dt=T/n,sd=sqrt(dt),out=[];let x=0,y=0,theta=0,v=0,w=0,travel=0;
+  for(let i=0;i<=n;i++){
+    out.push({t:dt*i,x,y,theta,speed:v,omega:w,travel,signal:y-L*x*theta/2});
+    const a=normal(),b=normal(),dw=sd*sqrt(qw)*a,dv=sd*sqrt(qv)*(c*a+sqrt(max(0,1-c*c))*b);
+    const th=theta+dt*(w+dw/2),ds=dt*(v+dv/2);
+    x+=ds*cos((theta+th)/2);y+=ds*sin((theta+th)/2);theta=th;v+=dv;w+=dw;travel+=ds;
+  }
+  return out;
+}
+
+function optimalMix(fn){
+ const y=fn(0)[1],z=fn(1)[1],half=fn(.5)[1];
+ return .5+(y-z)/(4*(y+z-2*half));
+}const $=id=>document.getElementById(id),num=(x,n=4)=>x===0?'0':abs(x)<.001||abs(x)>=1000?x.toExponential(n-1):String(+x.toPrecision(n)),
+  base={T:.8,c:0,L:0,qv:1,qw:1,noise:.01,scaled:true},S={...base};
+let seed=67,paths=[],step=420,playing=false,then=0,record,sensors;
+const inputs=[['sensor','L','Mix λ',0,1.5,.01],['motion','T','Horizon T · s',.01,1.5,.01],['motion','c','Correlation c',-1,1,.01],['motion','qv','Forward qᵥ',.1,2,.05],['motion','qw','Turning qω',.1,2,.05],['measure','noise','Noise ρ',-4,0,.01]];
+const paint=e=>e.style.setProperty('--progress',100*(+e.value-e.min)/(e.max-e.min)+'%');
+for(const [box,key,label,lo,hi,inc] of inputs){
+ $(box).insertAdjacentHTML('beforeend','<div class="ctrl"><div class="row"><label id="lab'+key+'" for="'+key+'">'+label+'</label><output id="o'+key+'" for="'+key+'"></output></div><input type="range" id="'+key+'" min="'+lo+'" max="'+hi+'" step="'+inc+'"></div>');
+ $(key).oninput=()=>{S[key]=key==='noise'?10**(+$(key).value):+$(key).value;change(key!=='noise')};
+}
+function change(redo=true){$('preset').value='custom';refresh(redo)}
+function setMode(s){S.scaled=s;change(false)}
+$('scaled').onclick=()=>setMode(true);$('fixed').onclick=()=>setMode(false);
+$('Y').onclick=()=>{S.L=0;change()};$('Z').onclick=()=>{S.L=1;change()};
+function preset(k){
+ Object.assign(S,base,({free:{},shared:{c:1,T:.5},bias:{c:.7,T:.5},null:{T:.5,c:1,L:1}})[k]);
+ $('preset').value=k;seed=67;step=420;pause();refresh();
+}
+$('preset').onchange=()=>preset($('preset').value);
+$('reset').onclick=()=>preset('free');
+function refresh(redo=true){
+ for(let [_,key] of inputs){
+   const v=S[key],log=key==='noise';$(key).value=log?Math.log10(v):v;paint($(key));
+   $('o'+key).textContent=log?num(v,3):v.toFixed(key==='L' && abs(v*100-Math.round(v*100))>1e-8?4:2);$(key).setAttribute('aria-valuetext',$('o'+key).textContent)
+ }
+ $('labnoise').textContent=S.scaled?'Noise ρ':'Noise R';
+ for(let [key,yes] of [['Y',S.L===0],['Z',S.L===1],['scaled',S.scaled],['fixed',!S.scaled]]){
+   $(key).classList.toggle('on',yes);$(key).setAttribute('aria-pressed',yes)
+ }
+ let fn=basis(S.T,S.c,S.qv,S.qw);
+ const opt=optimalMix(fn);$('opt').textContent='Minimum at T · λ '+opt.toFixed(4);$('opt').onclick=()=>{S.L=opt;change()};
+ let a=record=model(S,fn);sensors=Array.from({length:151},(_,i)=>model({...S,L:i/100},fn));
+ $('Rval').textContent='R = '+num(a.R)+' m²';
+ $('stats').innerHTML=[['Full mean · m',a.mean,'Leading '+num(a.meanLead)],['Full variance · m²',a.variance,'Leading '+num(a.varLead)],['Leading V₆',a.floor6+a.endpoint6,'Minimum '+num(a.floor6)],['Corrected MSE · m²',a.corrected,'Report '+num(a.reported)]].map(([k,v,n],j)=>'<div class="stat"><span>'+k+'</span>'+(j===1?'<i class="sig" aria-hidden="true">Rudra</i>':'')+'<b>'+num(v)+'</b><small>'+n+'</small></div>').join('');
+ for(const [k,v] of [['v1',a.floor6],['v2',a.endpoint6],['kval',a.gain],['kopt',a.affineGain]])$(k).textContent=num(v,5);
+ const tot=a.floor6+a.endpoint6;
+ $('part1').style.width=(tot?100*a.floor6/tot:0)+'%';$('part2').style.width=(tot?100*a.endpoint6/tot:0)+'%';
+ charts();if(redo) makePaths()
+}
+function charts(){
+ const a=record,z=a.T**6,t='#00629b',g='#428322',ink='#162b52',gray='#50647c',
+ txt=(x,y,s,align='start',fill=gray,bold=400)=>'<text font-family="Arial,sans-serif" font-size="12.5" font-weight="'+bold+'" text-anchor="'+align+'" x="'+x+'" y="'+y+'" fill="'+fill+'">'+s+'</text>',
+ line=(x,y,X,Y,c='#dce5ef',dash='')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>',
+ upper=max(...sensors.map(s=>max(s.variance,s.varLead)/z))*1.06,scale=10**Math.floor(Math.log10(upper)),high=Math.ceil(upper/scale*2)*scale/2,
+ X=l=>63+310*l/1.5,Y=v=>136-122*v/high;
+ let s='';
+ for(let j=0;j<=4;j++){
+   let v=j*high/4;
+   s+=line(63,Y(v),373,Y(v))+txt(55,Y(v)+4,num(v,3),'end')
+ }
+ for(let j=0;j<=6;j++)s+=txt(X(j/4),155,['0 · y','0.25','0.5','0.75','1 · Z','1.25','1.5'][j],'middle',ink);
+ for(let [key,c] of [['variance',t],['varLead',g]]){
+    s+='<path fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="'+(c===t?'none':'6 5')+'" d="'+sensors.map((r,j)=>(j?'L':'M')+X(j/100).toFixed(2)+' '+Y(r[key]/z).toFixed(2)).join('')+'"/>'
+ }
+ s+=line(X(S.L),10,X(S.L),136,'#8195ad','3 4');
+ s+='<rect x="'+(X(S.L)-5)+'" y="'+(Y(a.varLead/z)-5)+'" width="10" height="10" fill="white" stroke="'+g+'" stroke-width="2"/>';
+ s+='<circle cx="'+X(S.L)+'" cy="'+Y(a.variance/z)+'" r="4.3" fill="'+t+'" stroke="white" stroke-width="1.3"/>';
+ $('curve').innerHTML=s;
+ let bar='';
+ const data=[['Reference EKF',a.ekf,g],['True mean',a.centred,'#869bb4'],['Corrected',a.corrected,t],['Best affine',a.best,'#162b52']],hi=max(...data.map(r=>r[1]));
+ data.forEach(([k,v,c],j)=>{let y=23+38*j;bar+=txt(0,y+4,k,'start',ink,j===2?600:400)+'<rect x="100" y="'+(y-7)+'" rx="3" width="196" height="14" fill="#edf2f7"/><rect x="100" y="'+(y-7)+'" rx="3" width="'+196*v/hi+'" height="14" fill="'+c+'"/>'+txt(388,y+4,num(v/z,5),'end',ink,550)});
+ $('risks').innerHTML=bar
+}
+function makePaths(){
+ paths=[pathFor(S,seed)];for(let i=1;i<=18;i++)paths.push(pathFor(S,seed+313*i));
+ $('seed').textContent='Seed '+seed;projection=null;draw()
+}
+$('newpath').onclick=()=>{seed=(seed+1)%1000000;makePaths();if(!playing&&!matchMedia('(prefers-reduced-motion: reduce)').matches)start()};
+$('help').onclick=()=>{menu(false);$('guide').showModal()};$('close').onclick=()=>$('guide').close();
+const cv=$('canvas'),ctx=cv.getContext('2d');
+let background=null,projection=null;
+function stage(){
+ const W=cv.clientWidth,H=cv.clientHeight,ratio=min(2,window.devicePixelRatio||1.5);
+ cv.width=Math.round(W*ratio);cv.height=Math.round(H*ratio);
+ const wall=document.createElement('canvas');wall.width=cv.width;wall.height=cv.height;
+ const h=wall.getContext('2d');h.scale(ratio,ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
+ const yaw=-.31,elev=.44,sx=cos(yaw),sy=sin(yaw),ce=cos(elev),se=sin(elev);
+ const t0=sqrt(S.qv)*S.T**1.5;
+ const uv=p=>[(p.x*sx-p.y*sy)/t0,-(p.x*sy+p.y*sx)*se/t0];
+ let a=paths[0].map(uv),xx=a.map(q=>q[0]),yy=a.map(q=>q[1]);
+ const rx=max(...xx)-min(...xx),ry=max(...yy)-min(...yy),r=min(H*.18,W*.079);
+ let f=min(.52*W/max(.8,rx),(H*.55-1.1*r)/max(.35,ry)),
+       ox=W*.5-f*(min(...xx)+max(...xx))/2,oy=H*.52+r*.66-f*(min(...yy)+max(...yy))/2;
+ const project=(x,y,z=0)=>[ox+f*(x*sx-y*sy),oy-f*((x*sy+y*sx)*se+z*ce)];
+ const pt=p=>project(p.x/t0,p.y/t0);
+ const stroke=(x,y,c,l=1)=>{h.beginPath();h.moveTo(...x);h.lineTo(...y);h.strokeStyle=c;h.lineWidth=l;h.stroke()};
+ h.save();let fade=h.createLinearGradient(0,H*.10,0,H);
+ fade.addColorStop(0,'#78b8ea00');fade.addColorStop(.5,'#78b8ea33');fade.addColorStop(1,'#78b8ea00');
+ for(let i=-36;i<=36;i++){
+   let val=i*.21;
+   stroke(project(val,-10),project(val,10),fade);stroke(project(-10,val),project(10,val),fade)
+ }
+ for(let i=1;i<paths.length;i++){
+    const p=paths[i];h.beginPath();h.moveTo(ox,oy);
+    for(let j=4;j<p.length;j+=4)h.lineTo(...pt(p[j]));
+    h.lineWidth=1.4;h.strokeStyle='#65c2e16b';h.stroke();
+    h.beginPath();h.arc(...pt(p[420]),2.1,0,2*PI);h.fillStyle='#83d7f1ab';h.fill()
+ }
+ h.setLineDash([3,5]);h.beginPath();h.moveTo(ox,oy);
+ for(const p of paths[0])h.lineTo(...pt(p));h.strokeStyle='#c3eb9a99';h.stroke();
+ h.restore();
+ h.strokeStyle='#cae7ff';h.lineWidth=1.3;h.beginPath();h.arc(ox,oy,5,0,2*PI);h.stroke();
+ h.font='11px monospace';h.fillStyle='#c6daef';h.fillText('0',ox-6,oy+20);
+ h.font='italic 13px Georgia';for(const [x,y,k] of [[1,0,'x'],[0,1,'y']]){
+   const A=[W-66,H-74],B=[A[0]+(x*sx-y*sy)*29,A[1]-(x*sy+y*sx)*29*se*1.6];
+   stroke(A,B,'#a7c7e5');h.fillText(k,B[0]+4,B[1]+2)
+ }
+ background=wall;projection={ratio,r,f,t0,pt,W,H,sx,sy,se,ce};
+}
+function draw(){
+ if(!paths.length)return;
+ if(!projection||projection.W!==cv.clientWidth||projection.H!==cv.clientHeight)stage();
+ const {W,H,r,pt,sx,sy,se,ce,f,t0}=projection,p=paths[0][step];
+ ctx.drawImage(background,0,0,W,H);
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ const line=(a,b,c,w)=>{ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()};
+ const dot=(q,sz,c)=>{ctx.beginPath();ctx.arc(...q,sz,0,2*PI);ctx.fillStyle=c;ctx.fill()};
+ ctx.beginPath();for(let j=0;j<=step;j++)ctx.lineTo(...pt(paths[0][j]));
+ ctx.strokeStyle='#a7e07a';ctx.lineWidth=3;ctx.shadowColor='#8ee541b0';ctx.shadowBlur=9;ctx.stroke();ctx.shadowBlur=0;
+ let [x,y]=pt(p),ax=cos(p.theta)*sx-sin(p.theta)*sy,ay=sin(p.theta)*sx+cos(p.theta)*sy;
+ let phi=-p.travel*f/(r*t0),sign=ax>=0?1:-1;
+ const q=(u,s,h)=>[x+r*(u*ax-s*ay),y-r*((u*ay+s*ax)*se+h*ce)];
+ const rim=(a,s,rad=1)=>q(rad*cos(a),s,1+rad*sin(a));
+ const ring=(s,rad,c,w,fill)=>{ctx.beginPath();for(let i=0;i<=96;i++)ctx.lineTo(...rim(2*PI*i/96,s,rad));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}};
+ ctx.save();ctx.translate(x,y);ctx.scale(1,.24);let shadow=ctx.createRadialGradient(0,0,0,0,0,1.4*r);shadow.addColorStop(0,'#030a0fc4');shadow.addColorStop(1,'#060e1500');dot([0,0],1.4*r,shadow);ctx.restore();
+ line(q(0,0,0),q(1.65,0,0),'#a7e07a',1.6);line(q(1.65,0,0),q(1.41,.12,0),'#a7e07a',1.5);line(q(1.65,0,0),q(1.41,-.12,0),'#a7e07a',1.5);
+ const grad=ctx.createLinearGradient(0,y-2*r,0,y);grad.addColorStop(0,'#e5f5ff');grad.addColorStop(.13,'#75b5e5');grad.addColorStop(.5,'#215180');grad.addColorStop(.85,'#091838');grad.addColorStop(1,'#316499');
+ const face=-.2*sign;
+ ring(-face,1,'#c8e9ff',1.6,'#103464');
+ for(let i=0;i<=20;i++)ring(-face+i*face/10,1,grad,r*.11);
+ for(let i=0;i<40;i++){
+   let a=i*PI/20+phi;if(ay*cos(a)*ce+se*sin(a)>0)line(rim(a,-face,1.035),rim(a,face,1.035),'#0716378c',1)
+ }
+ ring(face,1,'#d5efff',1.2,'#101f3d');ring(face,.84,'#649ccd',r*.10,'#162b52');ring(face,.79,'#edf9ff',1.3);
+ for(let j=0;j<10;j++){
+   const a=phi+j*PI/5;
+   line(rim(a,face,.13),rim(a,face,.78),j?'#b9dcfd':'#a7e07a',j?r*.04:r*.085)
+ }
+ ring(face,.26,'#eefbff',1.5,'#285684');ring(face*1.32,.16,'#d8ffc2',1.4,'#72b845');
+ dot(rim(phi,face,.905),r*.065,'#b1ed76');dot([x,y],2.7,'#c1fa8d');ctx.restore();
+ $('scrub').value=step;paint($('scrub'));$('time').textContent=p.t.toFixed(2)+' / '+S.T.toFixed(2)+' s';
+ $('live').textContent='θ '+p.theta.toFixed(2)+' rad  ·  g '+num(p.signal,3)+' m'
+}
+let id=0;
+function pause(){cancelAnimationFrame(id);playing=false;$('play').textContent=step===420?'↻':'▶';$('play').setAttribute('aria-label',step===420?'Replay path':'Play path')}
+function tick(t){if(!playing)return;step=max(0,min(420,Math.floor((t-then)*420/6200)));draw();if(step>=420)pause();else id=requestAnimationFrame(tick)}
+function start(){pause();if(step===420)step=0;playing=true;then=performance.now()-6200*step/420;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause path');id=requestAnimationFrame(tick)}
+$('play').onclick=()=>playing?pause():start();$('scrub').oninput=()=>{step=+$('scrub').value;pause();draw()};
+new ResizeObserver(()=>{projection=null;draw()}).observe(cv);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+let timer;
+function menu(on){$('popup').hidden=!on;$('export').setAttribute('aria-expanded',on)}
+$('export').onclick=()=>menu($('popup').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.actions'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('popup').hidden){menu(false);$('export').focus()}});
+function csv(A){let keys=Object.keys(A[0]);return [keys.join(','),...A.map(row=>keys.map(k=>row[k]).join(','))].join('\r\n')+'\r\n'}
+function chartFile(){
+ const signature=x=>'<g transform="translate('+x+' 26)"><path d="M-46 0h13" stroke="#72b845" stroke-width="1.5"/><text y="3.5" text-anchor="end" font-size="10" font-style="italic" font-family="Georgia,serif" fill="#536b87">Rudra</text></g>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300"><rect width="880" height="300" fill="white"/><g font-family="Arial,sans-serif" fill="#162b52"><path d="M0 2H880" stroke="#162b52" stroke-width="4"/><path d="M0 2H158" stroke="#72b845" stroke-width="4"/><path d="M158 2H472" stroke="#00629b" stroke-width="4"/>'+signature(408)+signature(843)+'<text x="22" y="30" font-size="17" font-weight="bold">Variance / T⁶ vs λ</text><text x="458" y="30" font-weight="bold" font-size="17">One-step MSE / T⁶</text><text x="22" y="54" font-size="13">Solid = full wheel · Dashed = leading term</text><text x="458" y="54" font-size="13">g = y − λxθ / 2  ·  λ = '+num(S.L,6)+'</text><g transform="translate(18 63)">'+$('curve').innerHTML+'</g><g transform="translate(455 63)">'+$('risks').innerHTML+'</g><text x="22" y="269" font-size="14">Standing start   ·   T = '+S.T+' s   ·   c = '+S.c+'   ·   qᵥ = '+S.qv+'   ·   qω = '+S.qw+'   ·   R = '+num(record.R,8)+' m²</text></g></svg>'
+}
+function save(kind){
+ let data,type='text/csv',ext='csv';
+ switch(kind){
+ case 'summary':data=JSON.stringify({model:'g = y - lambda*x*theta/2',time_unit:'s',length_unit:'m',angle_unit:'rad',inputs:S,seed,optimalLambda:optimalMix(basis(S.T,S.c,S.qv,S.qw)),results:record},null,2);type='application/json';ext='json';break;
+ case 'sweep':data=csv([...new Set([...Array.from({length:150},(_,i)=>(i+1)/100),S.T])].sort((a,b)=>a-b).map(T=>model({...S,T})));break;
+ case 'sensors':data=csv(sensors);break;
+ case 'path':data=csv(paths[0].map(p=>({seed,T:S.T,c:S.c,qv:S.qv,qw:S.qw,lambda_:S.L,...p})));break;
+ case 'charts':data=chartFile();type='image/svg+xml';ext='svg';break;
+ }
+ let u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='standing-start-'+kind+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
+ $('status').textContent='Exported '+a.download;$('status').insertAdjacentHTML('beforeend','<i class="sig" aria-hidden="true">Rudra</i>');clearTimeout(timer);timer=setTimeout(()=>$('status').textContent='',2600);menu(false);$('export').focus()
+}
+for(const b of $('popup').querySelectorAll('button[data-save]'))b.onclick=()=>save(b.dataset.save);
+preset('free');
+</script></body></html>
