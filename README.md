@@ -1,36 +1,65 @@
 # Standing start
 
-A rolling wheel starts from a known rest state. Two sensors have the same first derivative at rest. Their leading variances can differ by a factor of eleven.
+[Open the interactive wheel](https://shubhobratarudra.github.io/standing-start-wheel/)
 
-Open **index.html** in a browser. The page runs offline, stores nothing and needs no external libraries.
+A wheel starts from rest. Two sensors agree to first order, yet their leading variances can differ by a factor of eleven. Change the sensor while keeping the motion fixed to see why.
+
+## Run
+
+- **Browser** — Open the link above or download `index.html` and open it locally. The standalone copy is named `StandingStart.html`. The app runs offline. The book icon opens this guide online.
+- **MATLAB** — If you have the companion file, open its folder in MATLAB R2022b or later and run `StandingStart`. Run `StandingStart('test')` for numerical checks. No add-on toolbox is required.
 
 ## Three experiments
 
-1. Choose **Independent** and switch between **y** and **Z**. The leading coefficient changes from 11/360 to 1/360 for unit intensities. The bracket term stays fixed.
-2. Choose **Zero leading term**. The leading variance vanishes. The trigonometric model still gives a positive variance of order T¹².
-3. Choose **Shared driver**, set T to 1.50 s and select **Minimum at T**. The full variance in the sensor family is smallest near λ = 1.3737. The short-time minimiser is λ = 1.
+| Choose | Action | What to look for |
+|---|---|---|
+| Independent | Switch from **y** to **Z**. | V₆ falls from 11/360 to 1/360. The bracket stays fixed and the endpoint term vanishes. |
+| Zero leading term | Compare **V₆** and **Variance**. | V₆ is zero. The full variance is positive and starts at order T¹². |
+| Shared driver | Set **T** to 1.50 s and select **Min at T**. | The finite-time optimum is λ ≈ 1.3737. The short-time optimum is 1. |
 
-The observation is the selected sensor plus independent, zero-mean additive noise. Choose either a fixed variance R or a scaled variance ρT⁶. The first-order EKF freezes diffusion along the deterministic resting trajectory. The corrected estimator uses the leading mean and variance. Best affine uses the full moments. All risks in a given comparison refer to one target.
+## Controls
 
-## Reading the plots
-
-The sensor is g = y − λxθ/2. The acceleration intensities qᵥ and qω have units m²/s³ and rad²/s³. The correlation c ranges from −1 to 1. Angles are in radians.
-
-- The solid blue curve and circle show the full wheel model. The dashed green curve and square show the short-time prediction. Both plots divide the vertical quantity by T⁶.
-- The two variance contributions are qᵥqω(1−c²)/360 and qᵥqω(1+c²)(1−λ)²/36. Multiply their sum by T⁶ to obtain the leading variance. The leading mean is c√(qᵥqω)(1−λ)T³/6.
-- **Minimum at T** solves a quadratic variance minimisation within this family at the current horizon. Select it again after changing motion parameters.
-- The green path is the selected draw. Blue paths show other draws. The wheel is drawn to a display scale. Replay and scrubbing affect only the illustration. New path changes the seeded draw. The path uses 420 time steps, trapezoidal velocity increments and midpoint heading. It never enters the moment calculation.
-
-## Exports
-
-| Choice | Contents |
+| Control | Meaning |
 |---|---|
-| Current results | JSON with inputs, seed, finite-time optimum, moments, gains and risks |
-| Time sweep | CSV for 150 horizons from 0.01 to 1.50 s at the selected sensor |
-| Sensor sweep | CSV for 151 λ values from 0 to 1.5 at the selected horizon |
-| Sample path | CSV of the complete selected draw, including time, state and sensor |
-| Both charts | Editable vector SVG with inputs and a small Rudra signature on each panel |
+| y, Z, Mix λ | The output is g = y − λxθ/2. Here x is forward displacement, y is lateral displacement and θ is heading in radians. The buttons select λ = 0 and λ = 1. |
+| Min at T | Selects the least-variance λ in this sensor family. Select again after changing the motion. |
+| Horizon T | Duration in seconds. |
+| Correlation c | Correlation of the two Brownian acceleration drivers, from −1 to 1. |
+| Forward qᵥ, Turning qω | Acceleration intensities in m²/s³ and rad²/s³. |
+| R = ρT⁶, Fixed R | One observation of g has independent, zero-mean noise. Set its variance R directly or set the coefficient ρ. The slider uses a logarithmic scale. |
+| Replay, scrub, New path | Follow the green trajectory or change the seed. Blue trajectories show other draws. The view scales automatically. |
+| Reset | Restores the independent experiment and seed 67. |
 
-The CSV fields mean, variance, meanLead, varLead, reported, ekf, centred, corrected and best are unscaled. Multiply floor6 and endpoint6 by T⁶ before comparing them with a raw variance. The reported field is the predicted corrected risk. The corrected field uses the actual moments.
+## Read the results
 
-The HTML implementation combines a 24 × 24 Gauss–Legendre rule on a split time domain with the Gaussian closed form for shared forcing. Short-argument series avoid cancellation near perfect correlation. No Brownian path sampling is used in the plots.
+**Mean** and **Variance** use the full rolling-wheel model. The short-time variance is approximately V₆T⁶. The coefficient splits into two parts.
+
+- **Bracket** = qᵥqω(1 − c²)/360. This is the minimum leading coefficient.
+- **Endpoint** = qᵥqω(1 + c²)(1 − λ)²/36. At λ = 1 this term vanishes.
+
+The variance plot compares the full model (solid blue, circle) and the short-time prediction (dashed green, square). The error plot compares four estimates of the same selected output. Both plots divide by T⁶. The headline variance and mean squared error (MSE) are unscaled.
+
+| Estimate | Rule |
+|---|---|
+| EKF | The first-order extended Kalman filter freezes diffusion at rest and returns zero. |
+| True mean | Uses the full mean without an observation update. |
+| Corrected | Uses the leading mean and variance to weight the observation. |
+| Best affine | Uses the full mean and variance to minimise MSE among affine estimates. |
+
+**Predicted** is the MSE reported by the leading approximation. **Corrected MSE** evaluates that estimator using the full moments. Hold λ fixed when comparing estimator performance. Changing λ changes the quantity being estimated.
+
+## Export
+
+| Browser menu | MATLAB output | Contents |
+|---|---|---|
+| Results · JSON | `experiment.mat` | Settings, seed, optimum, current moments, gains and risks |
+| Time sweep · CSV | `time.csv` | Fixed sensor over 0.01–1.50 s, including the selected horizon |
+| Sensor sweep · CSV | `sensor.csv` | 151 values of λ at the chosen horizon |
+| Sample path · CSV | `path.csv` | 421 samples of the selected trajectory and signal |
+| Charts · SVG | `charts.pdf` | Both plots in vector format |
+
+In MATLAB, **Export** writes all five files to a new subfolder. In the browser, choose one download at a time. In the data tables, `floor6` and `endpoint6` are coefficients. Multiply by T⁶ for variance contributions. The fields `reported`, `ekf`, `centred`, `corrected` and `best` contain unscaled errors.
+
+## Reproducibility
+
+The trajectory uses 420 time steps, trapezoidal velocity integration and midpoint heading. Changing the seed affects only the illustration and path export. Both implementations compute moments using Gaussian quadrature. For the shared driver, the browser uses closed forms with small-argument series and MATLAB uses Gauss–Hermite quadrature.
